@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Teaching Material Manager</title>
+
+        <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Teaching Material Manager</h1>
+        <p>Manage course files and their versions</p>
+    </header>
+
+    <nav>
+        <a href="#courses">Courses</a>
+        <a href="#upload">Upload Version</a>
+        <a href="#history">Version History</a>
+    </nav>
+
+    <main>
+
+        <!-- Course folders -->
+        <section id="courses">
+            <h2>Course Folders</h2>
+
+            <div class="course-list">
+                <article class="course">
+                    <div class="folder">📁</div>
+                    <h3>Web Technologies</h3>
+                    <p>Course Code: WT101</p>
+                </article>
+
+                <article class="course">
+                    <div class="folder">📁</div>
+                    <h3>Database Systems</h3>
+                    <p>Course Code: DB202</p>
+                </article>
+
+                <article class="course">
+                    <div class="folder">📁</div>
+                    <h3>Programming Fundamentals</h3>
+                    <p>Course Code: PF103</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Upload form -->
+        <section id="upload">
+            <h2>Upload New Material Version</h2>
+
+            <div class="form-box">
+                <form id="materialForm">
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="course">Course</label>
+
+                            <select id="course" required>
+                                <option value="">Select Course</option>
+                                <option value="Web Technologies">
+                                    Web Technologies
+                                </option>
+                                <option value="Database Systems">
+                                    Database Systems
+                                </option>
+                                <option value="Programming Fundamentals">
+                                    Programming Fundamentals
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="title">Material Title</label>
+
+                            <input
+                                type="text"
+                                id="title"
+                                placeholder="Example: HTML Notes"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="version">Version Number</label>
+
+                            <input
+                                type="text"
+                                id="version"
+                                placeholder="Example: 1.0"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="file">Select File</label>
+
+                            <input type="file" id="file" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="access">Access Control</label>
+
+                            <select id="access">
+                                <option>Everyone</option>
+                                <option>Faculty Only</option>
+                                <option>Students</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="note">Change Note</label>
+
+                            <input
+                                type="text"
+                                id="note"
+                                placeholder="Example: Added new examples"
+                            >
+                        </div>
+
+                    </div>
+
+                    <button type="submit">Save Version</button>
+
+                    <p id="message"></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- Version history -->
+        <section id="history">
+            <h2>Version History</h2>
+
+            <div class="search-box">
+                <label for="search">Search Materials</label>
+
+                <input
+                    type="text"
+                    id="search"
+                    placeholder="Search by course or title"
+                    onkeyup="showMaterials()"
+                >
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Course</th>
+                            <th>Material</th>
+                            <th>Version</th>
+                            <th>File</th>
+                            <th>Access</th>
+                            <th>Change Note</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="materialTable">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Teaching Material Version Manager</p>
+    </footer>
+
+        <script src="script.js" defer></script>
+
+</body>
+</html>
